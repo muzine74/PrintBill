@@ -467,6 +467,11 @@ namespace DBConnection
                 entity.Property(c => c.CallStatus).HasMaxLength(20);
                 entity.Property(c => c.RecordingFile).HasMaxLength(100);
                 entity.Property(c => c.ExternalId).HasMaxLength(400);
+                entity.Property(c => c.MessageId).HasMaxLength(400);
+                entity.Property(c => c.ReadReceipt).HasMaxLength(20);
+                entity.Property(c => c.ReadReceiptBy).HasMaxLength(500);
+                entity.HasIndex(c => new { c.TenantId, c.MessageId })
+                      .HasDatabaseName("IX_Communications_Tenant_MessageId");
                 entity.HasIndex(c => new { c.TenantId, c.TargetType, c.TargetId, c.OccurredAt })
                       .HasDatabaseName("IX_Communications_Tenant_Target_Date");
                 entity.HasIndex(c => new { c.TenantId, c.ExternalId })

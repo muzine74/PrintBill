@@ -35,6 +35,17 @@ namespace DBConnection.Entity
         /// pas l'ajouter deux fois ; null pour toute autre entrée.</summary>
         public string?  ExternalId    { get; set; }
 
+        // ── Accusé de lecture d'un courriel envoyé depuis Communications ; null pour toute autre entrée ──
+        /// <summary>« Message-ID » du courriel envoyé (sans les chevrons) : relie l'accusé reçu à ce courriel.</summary>
+        public string?   MessageId     { get; set; }
+        /// <summary>null = pas demandé ; « requested » (demandé, en attente) ; « read » (lu) ; « deleted »
+        /// (supprimé sans être lu).</summary>
+        public string?   ReadReceipt   { get; set; }
+        /// <summary>Date du premier accusé reçu (UTC).</summary>
+        public DateTime? ReadReceiptAt { get; set; }
+        /// <summary>Adresses des destinataires qui ont renvoyé un accusé (séparées par « ; »).</summary>
+        public string?   ReadReceiptBy { get; set; }
+
         // ── Appel passé depuis TimeGuard (téléphonie Twilio) ; null pour toute autre entrée ──
         /// <summary>Numéro composé, au format E.164 (+15145550123).</summary>
         public string? CallNumber      { get; set; }
