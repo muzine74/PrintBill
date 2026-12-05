@@ -29,6 +29,8 @@ namespace DBConnection.Entity
         public bool SetTransferred { get; set; }   // réservé
         public bool SetPaymentDate { get; set; }   // réservé
         public bool SetValidated   { get; set; }   // réservé
+        /// <summary>Paiement employé : versement CRÉÉ par ce lien (jours cochés dans le relevé) — supprimé quand le lien est retiré.</summary>
+        public bool CreatedTarget  { get; set; }
 
         public DateTime CreatedAt { get; set; }   // UTC
         public string?  CreatedBy { get; set; }
