@@ -50,6 +50,8 @@ namespace DBConnection
         public DbSet<CalendarAttendee> CalendarAttendees { get; set; }
         public DbSet<CalendarReminder> CalendarReminders { get; set; }
         public DbSet<UserNotification> UserNotifications { get; set; }
+        /// <summary>Historique des envois des factures (premier envoi + renvois).</summary>
+        public DbSet<BillSend> BillSends { get; set; }
 
         public DbSet<PointageValidation> PointageValidations { get; set; }
         public DbSet<PointageValidationCompany> PointageValidationCompanies { get; set; }
@@ -131,6 +133,16 @@ namespace DBConnection
                 entity.Property(n => n.Link).HasMaxLength(300);
                 entity.HasIndex(n => new { n.TenantId, n.EmployeeId, n.ReadAt, n.CreatedAt })
                       .HasDatabaseName("IX_UserNotifications_Tenant_Employee");
+            });
+
+            modelBuilder.Entity<BillSend>(entity =>
+            {
+                entity.HasKey(s => s.BillSendId);
+                entity.Property(s => s.Channel).HasMaxLength(10);
+                entity.Property(s => s.Recipients).HasMaxLength(500);
+                entity.Property(s => s.CreatedBy).HasMaxLength(256);
+                entity.HasIndex(s => new { s.TenantId, s.BillIdentifier, s.SentAt })
+                      .HasDatabaseName("IX_BillSends_Tenant_Bill");
             });
         }
 
@@ -525,6 +537,7 @@ namespace DBConnection
                 entity.Property(a => a.FileName).HasMaxLength(100);
                 entity.Property(a => a.OriginalName).HasMaxLength(260);
                 entity.Property(a => a.UploadedBy).HasMaxLength(256);
+                entity.Property(a => a.Kind).HasMaxLength(20);
                 entity.HasIndex(a => new { a.TenantId, a.OwnerType, a.OwnerId })
                       .HasDatabaseName("IX_Attachments_Tenant_Owner");
             });

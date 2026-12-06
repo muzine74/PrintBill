@@ -19,5 +19,7 @@ namespace DBConnection.Entity
         public long   Size         { get; set; }                   // octets
         public DateTime UploadedAt { get; set; }   // UTC
         public string?  UploadedBy { get; set; }
+        /// <summary>Relevé bancaire (retrait) : « bill » = facture du fournisseur ; null = autre document.</summary>
+        public string?  Kind       { get; set; }
     }
 }
