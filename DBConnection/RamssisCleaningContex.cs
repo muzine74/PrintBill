@@ -224,6 +224,7 @@ namespace DBConnection
 
             // Facturation par heure (migration 20261009000000_AddHourlyBilling)
             modelBuilder.Entity<Company>().Property(c => c.BillingMode).HasMaxLength(20);
+            modelBuilder.Entity<Company>().Property(c => c.SupplierCode).HasMaxLength(50);   // 20261206000000_AddCompanySupplierCode
             modelBuilder.Entity<Company>().Property(c => c.HourlyClientRate).HasColumnType("decimal(18,2)");
             modelBuilder.Entity<Company>().Property(c => c.HourlyEmployeeRate).HasColumnType("decimal(18,2)");
             modelBuilder.Entity<EmployeeTimeLog>().Property(l => l.ClientHourlyRate).HasColumnType("decimal(18,2)");

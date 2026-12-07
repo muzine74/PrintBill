@@ -16,6 +16,9 @@ namespace DBConnection.Entity
 
         public string? TPSNumber       { get; set; }
         public string? TVQNumber       { get; set; }
+        /// <summary>Code fournisseur : numéro attribué par le client à l'entreprise (ex. no de fournisseur dans son système).
+        /// Imprimé sur la facture seulement s'il est renseigné ; null = non renseigné.</summary>
+        public string? SupplierCode    { get; set; }
 
         public string? WorkFrequency   { get; set; }
         public string? PaymentFrequency { get; set; }
