@@ -55,6 +55,7 @@ namespace DBConnection
 
         public DbSet<PointageValidation> PointageValidations { get; set; }
         public DbSet<PointageValidationCompany> PointageValidationCompanies { get; set; }
+        public DbSet<PointageValidationDay> PointageValidationDays { get; set; }
 
         public DbSet<Note> Notes { get; set; }
         public DbSet<NoteLink> NoteLinks { get; set; }
@@ -89,6 +90,8 @@ namespace DBConnection
             ConfigureEmployeePayments(modelBuilder);
             ConfigureNoteLinks(modelBuilder);
             ConfigurePointageValidationCompanies(modelBuilder);
+            modelBuilder.Entity<PointageValidationDay>()
+                .HasKey(d => new { d.TenantId, d.EmployeeId, d.CompanyId, d.WorkDate });
             ConfigureCalendar(modelBuilder);
         }
 
